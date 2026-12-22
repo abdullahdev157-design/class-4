@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover music, explore albums, and share your sound."
+    />
+    <title>Sonora — Music, made personal</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sonora home">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>sonora<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#albums">Albums</a>
+        <a href="#studio" id="studio-nav" hidden>Artist studio</a>
+      </nav>
+      <div class="top-actions">
+        <span id="account-label" class="account-label">Your sound, your space</span>
+        <button id="auth-open" class="button button-small button-light" type="button">
+          Sign in
+        </button>
+        <button id="logout-button" class="button button-small button-light" type="button" hidden>
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A little more in tune</p>
+          <h1 id="hero-title">Find your<br /><span>next favorite.</span></h1>
+          <p class="hero-description">
+            A home for the tracks you love and the artists you haven't met yet.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#discover">Explore music <span aria-hidden="true">↘</span></a>
+            <button id="hero-signup" class="text-button" type="button">Join the listening room <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="hero-note">
+            <span class="note-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span>Made for music people.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="record">
+            <div class="record-label"><span>SONORA</span><b>side A</b></div>
+            <div class="record-hole"></div>
+          </div>
+          <div class="art-sticker sticker-top">PLAY<br />WHAT<br />MOVES YOU</div>
+          <div class="art-sticker sticker-bottom"><span>✳</span> KEEP<br />LISTENING</div>
+          <div class="art-caption">VOL. 01 <span>—</span> ALWAYS ON</div>
+        </div>
+      </section>
+
+      <section class="welcome-strip" aria-label="Getting started">
+        <div class="welcome-icon">♪</div>
+        <div>
+          <strong id="welcome-title">Your next great listen is out there.</strong>
+          <p id="welcome-copy">Sign in to browse the catalog, or join as an artist to share your music.</p>
+        </div>
+        <button id="welcome-action" class="button button-outline" type="button">Get started <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="content-section" id="discover">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE LISTENING ROOM</p>
+            <h2>Discover music<span class="heading-period">.</span></h2>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="music-search" type="search" placeholder="Search tracks..." aria-label="Search tracks" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div id="music-grid" class="music-grid">
+          <div class="empty-state">
+            <div class="empty-icon">♫</div>
+            <h3>The room is waiting for you.</h3>
+            <p>Sign in with a listener account to browse available tracks.</p>
+            <button class="button button-outline js-open-auth" type="button">Sign in to explore</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="album-section" id="albums">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A GOOD PLACE TO START</p>
+            <h2>Albums to get lost in<span class="heading-period">.</span></h2>
+          </div>
+          <span class="section-aside">Take your time. Stay awhile.</span>
+        </div>
+        <div id="album-grid" class="album-grid">
+          <div class="empty-state empty-state-wide">
+            <div class="empty-icon">▤</div>
+            <h3>Albums will show up here.</h3>
+            <p>Sign in as a listener to explore the collection.</p>
+          </div>
+        </div>
+        <div id="album-detail" class="album-detail" hidden></div>
+      </section>
+
+      <section class="studio-section" id="studio" hidden>
+        <div class="studio-heading">
+          <div>
+            <p class="eyebrow">YOUR BACKSTAGE PASS</p>
+            <h2>Artist studio<span class="heading-period">.</span></h2>
+            <p class="studio-intro">Put your work out there, one track at a time.</p>
+          </div>
+          <span class="studio-badge"><span></span> ARTIST ACCOUNT</span>
+        </div>
+        <div class="studio-grid">
+          <form id="upload-form" class="panel form-panel">
+            <div class="panel-heading">
+              <span class="panel-icon">↑</span>
+              <div><h3>Upload a track</h3><p>Share a new sound with the room.</p></div>
+            </div>
+            <label class="field-label" for="track-title">Track title</label>
+            <input class="text-input" id="track-title" name="title" type="text" maxlength="120" placeholder="e.g. Blue Hour" required />
+            <label class="field-label" for="track-file">Audio file</label>
+            <label class="file-drop" for="track-file">
+              <span class="file-icon">♫</span>
+              <span id="file-name"><strong>Choose an audio file</strong><small>MP3, WAV, or another audio format</small></span>
+              <span class="file-action">Browse</span>
+            </label>
+            <input class="visually-hidden" id="track-file" name="music" type="file" accept="audio/*" required />
+            <button class="button button-dark button-full" type="submit">Upload track <span aria-hidden="true">↗</span></button>
+            <p class="form-footnote">Your file is sent to the configured music storage service.</p>
+          </form>
+
+          <form id="album-form" class="panel form-panel">
+            <div class="panel-heading">
+              <span class="panel-icon panel-icon-peach">▤</span>
+              <div><h3>Put an album together</h3><p>Choose tracks you've uploaded in this browser.</p></div>
+            </div>
+            <label class="field-label" for="album-title">Album title</label>
+            <input class="text-input" id="album-title" name="title" type="text" maxlength="120" placeholder="Give it a name" required />
+            <div class="field-label track-select-label">Choose tracks <span id="track-count">0 selected</span></div>
+            <div id="uploaded-track-list" class="uploaded-track-list">
+              <p class="track-list-empty">Upload a track first and it will appear here.</p>
+            </div>
+            <button class="button button-dark button-full" type="submit">Create album <span aria-hidden="true">↗</span></button>
+            <p class="form-footnote">Track IDs are saved only in this browser to help you build an album.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">♫</span><span>sonora<span class="brand-period">.</span></span></a>
+      <p>For the love of the next song.</p>
+      <span class="footer-meta">A little corner of the internet for music.</span>
+    </footer>
+
+    <div id="now-playing" class="now-playing" hidden>
+      <div class="now-playing-info">
+        <span class="now-playing-art">♫</span>
+        <div><strong id="now-playing-title">Nothing playing</strong><span id="now-playing-artist">Pick a track to begin</span></div>
+      </div>
+      <audio id="audio-player" controls preload="none"></audio>
+      <button id="player-close" class="icon-button" type="button" aria-label="Close player">×</button>
+    </div>
+
+    <dialog id="auth-dialog" class="auth-dialog">
+      <div class="dialog-shell">
+        <button id="auth-close" class="dialog-close" type="button" aria-label="Close sign in">×</button>
+        <div class="dialog-brand"><span class="brand-mark">♫</span> sonora<span class="brand-period">.</span></div>
+        <p class="eyebrow">WELCOME TO THE ROOM</p>
+        <h2 id="auth-title">Good to have you back.</h2>
+        <p id="auth-subtitle" class="dialog-subtitle">Sign in and pick up where the music left you.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account action">
+          <button class="auth-tab is-active" data-auth-tab="login" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="auth-tab" data-auth-tab="register" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <label class="field-label" for="login-identifier">Email or username</label>
+          <input class="text-input" id="login-identifier" name="identifier" type="text" autocomplete="username" placeholder="you@example.com" required />
+          <label class="field-label" for="login-password">Password</label>
+          <input class="text-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
+          <button class="button button-dark button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="register-form" class="auth-form" hidden>
+          <label class="field-label" for="register-username">Username</label>
+          <input class="text-input" id="register-username" name="username" type="text" autocomplete="username" placeholder="Pick a name" required />
+          <label class="field-label" for="register-email">Email</label>
+          <input class="text-input" id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <label class="field-label" for="register-password">Password</label>
+          <input class="text-input" id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required />
+          <label class="field-label" for="register-role">I’m here as a</label>
+          <select class="text-input" id="register-role" name="role">
+            <option value="user">Listener</option>
+            <option value="artist">Artist</option>
+          </select>
+          <button class="button button-dark button-full" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
